@@ -16,25 +16,33 @@
   "/>"
 ] @punctuation.bracket.html
 
-; Leaf-specific syntax highlighting
-; This will highlight Leaf syntax within text nodes
+; Go template syntax highlighting
+; This will highlight Go template syntax within text nodes
 
-; Leaf variables: #(variable.property)
+; Go template delimiters
+((text) @punctuation.bracket.go
+  (#match? @punctuation.bracket.go "\\{\\{|\\}\\}"))
+
+; Go template variables: {{ .Variable }} or {{ $variable }}
 ((text) @variable
-  (#match? @variable "#\\([^)]+\\)"))
+  (#match? @variable "\\{\\{\\s*[.$][a-zA-Z0-9_]+"))
 
-; Leaf control flow tags
+; Go template control flow keywords
 ((text) @keyword.control
-  (#match? @keyword.control "#(if|elseif|else|endif|for|in|endfor)"))
+  (#match? @keyword.control "\\{\\{\\s*(if|else|end|range|with|define|block|template)"))
 
-; Leaf template tags
-((text) @keyword
-  (#match? @keyword "#(extend|endextend|export|import|embed|count)"))
-
-; Leaf function tags
+; Go template functions
 ((text) @function
-  (#match? @function "#(lowercased|uppercased|capitalized|contains|date|unsafeHTML)"))
+  (#match? @function "\\{\\{\\s*(printf|println|html|js|urlquery|index|len|and|or|not|eq|ne|lt|le|gt|ge)"))
 
-; Leaf comments: #//
+; Go template pipeline operator
+((text) @operator
+  (#match? @operator "\\|"))
+
+; Go template comments
 ((text) @comment
-  (#match? @comment "#//.*"))
+  (#match? @comment "\\{\\{/\\*.*\\*/\\}\\}"))
+
+; Go template actions and method calls
+((text) @function.method
+  (#match? @function.method "\\.\\s*[a-zA-Z][a-zA-Z0-9_]*"))
